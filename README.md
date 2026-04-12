@@ -1,36 +1,170 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📬 Contact Form — Next.js + TypeScript Project
 
-## Getting Started
+A full-stack contact form built with **Next.js**, **TypeScript**, and **React** as part of a frontend development learning project.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js 14 | React framework, routing, API routes |
+| TypeScript | Type safety and interfaces |
+| React 19 | UI components, state management |
+| CSS Modules | Component-level styling |
+
+---
+
+## ✨ Features
+
+- ✅ **Contact Form** with Name, Email, Topic, and Message fields
+- ✅ **TypeScript Interfaces** for form data and error types
+- ✅ **Form Validation** with real-time error messages
+- ✅ **Dynamic Topic Dropdown** fetched from external API (JSONPlaceholder)
+- ✅ **Submissions List** displayed below form after submit
+- ✅ **Next.js API Route** to handle form submission server-side
+- ✅ **Disabled Submit Button** until all fields are filled
+- ✅ **Async Form Submission** with fetch to internal API
+
+---
+
+## 📁 Project Structure
+
+```
+contact-form/
+  app/
+    api/
+      contact/
+        route.ts        ← Next.js API route (handles POST request)
+    components/
+      ContactForm.tsx   ← Main form component
+    globals.css         ← Global styles
+    layout.tsx          ← Root layout
+    page.tsx            ← Home page (renders ContactForm)
+  public/
+  package.json
+  tsconfig.json         ← TypeScript config
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🧠 TypeScript Concepts Used
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```typescript
+// Interface for form fields
+interface InputForm {
+  name: string;
+  email: string;
+  topic: string;
+  message: string;
+}
 
-## Learn More
+// Interface for validation errors (optional fields)
+interface Errors {
+  name?: string;
+  email?: string;
+  topic?: string;
+  message?: string;
+}
 
-To learn more about Next.js, take a look at the following resources:
+// useState with types
+const [inputForm, setInputForm] = useState<InputForm>(inputValues)
+const [errors, setError] = useState<Errors>({})
+const [topics, setTopics] = useState<string[]>([])
+const [submissions, setSubmission] = useState<InputForm[]>([])
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+// Event types
+handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>)
+handleSubmit(e: React.FormEvent<HTMLFormElement>)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🔄 How It Works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+1. User fills out the form
+2. Client-side validation runs on submit
+3. If valid → form data sent to /api/contact via POST
+4. Next.js API route receives and processes data
+5. Returns { message: "success", data: {...} }
+6. Submission added to list below form
+7. Form resets for next submission
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🌐 API Route
+
+```typescript
+// app/api/contact/route.ts
+export async function POST(request: Request) {
+  const data = await request.json()
+  console.log("Form received:", data)
+
+  return Response.json({
+    message: "success",
+    data: data
+  })
+}
+```
+
+---
+
+## ✔️ Form Validation Rules
+
+| Field | Rule |
+|---|---|
+| Name | Required, cannot be empty |
+| Email | Required, must be valid email format |
+| Topic | Required, must select from dropdown |
+| Message | Required, minimum 10 characters |
+
+---
+
+## 🔗 External API
+
+Topics dropdown is dynamically populated from:
+```
+https://jsonplaceholder.typicode.com/posts?_limit=5
+```
+Fetched on component mount using `useEffect` and `async/await`.
+
+---
+
+## 💡 Key Learnings
+
+- Setting up a **Next.js project** with TypeScript from scratch
+- Writing **TypeScript interfaces** for React state and props
+- Typing **React event handlers** correctly
+- Using **useEffect** for API data fetching
+- Building **Next.js API routes** for server-side handling
+- Connecting a **React form** to an internal API endpoint
+- **CSS Modules** for scoped component styling
+- Managing **form state** with controlled inputs
+- Implementing **client-side validation** with error display
+
+---
+
+## 🛠️ Getting Started
+
+```bash
+# Clone the repo
+git clone https://github.com/YOURUSERNAME/contact-form.git
+
+# Install dependencies
+cd contact-form
+npm install
+
+# Run development server
+npm run dev
+
+# Open in browser
+http://localhost:3000
+```
+
+---
+
+## 👩‍💻 Developer
+
+Built by **Aidai Baigazieva** as part of a frontend development learning journey focusing on React, TypeScript, and Next.js.

@@ -17,17 +17,17 @@ interface Errors {
   topic?: string;
   message?: string;
 }
+const inputValues = {
+  name: "",
+  email: "",
+  topic: "",
+  message: ""
 
+}
 
 function ContactPage() {
 
-  const inputValues = {
-    name: "",
-    email: "",
-    topic: "",
-    message: ""
-  
-  }
+ 
 
 const [inputForm, setInputForm] = useState<InputForm>(inputValues)
 const [errors, setError] = useState<Errors>({})
@@ -56,18 +56,26 @@ const handleChange = (e:  React.ChangeEvent<HTMLInputElement | HTMLTextAreaEleme
     setInputForm((prev )=> ({...prev, [name]: value}))
 }
 
-const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
   const validateErrors = validate()
   setError(validateErrors)
 
-  if(Object.keys(validateErrors).length > 0){
-    return
-  }
+  if(Object.keys(validateErrors).length > 0) return
 
- 
-  setSubmission((prev) => [...prev, inputForm]);
-  setInputForm(inputValues) 
+  // send to API route!
+  const res = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(inputForm)
+  })
+
+  const result = await res.json()
+  console.log("API response:", result)
+
+  // update submissions list
+  setSubmission(prev => [...prev, inputForm])
+  setInputForm(inputValues)
   setError({})
 }
 
@@ -135,17 +143,19 @@ const isDisabled =
     
   </div>
   <button type="submit" disabled={isDisabled}>Submit</button>
-  <ul>
+ 
+</form>
+<ul>
           {submissions.map((lists, index) => (
             <li key={index} style={{ 
-              whiteSpace: "nowrap",  // ← keeps on one line!
-              overflow: "hidden",    // ← hides overflow
-              textOverflow: "ellipsis" }}>
+              whiteSpace: "nowrap",  
+              overflow: "hidden",    
+              textOverflow: "ellipsis" 
+              }}>
               {lists.name}  {lists.email}  {lists.topic} {lists.message}
             </li>
           ))}
           </ul>
-</form>
 
       </div>
   ) 

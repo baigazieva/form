@@ -58,6 +58,11 @@ button:hover {
   background: #004ecc;
 }
 
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+} 
+
 .error {
   color: #d00;
   font-size: 13px;
